@@ -168,7 +168,7 @@
       </div>
       <div class="section-heading">
         <h2>Pilih kuis</h2>
-        <p>Dua kuis terpisah · jawaban dinilai otomatis</p>
+        <p>Empat kuis terpisah · jawaban dinilai otomatis</p>
       </div>
       <div class="quiz-cards">
         <article class="quiz-card">
@@ -185,8 +185,22 @@
           <div class="card-meta"><span>10 soal</span><span>Pilihan ganda</span></div>
           <button class="primary" type="button" data-start="itmc">Mulai kuis <span aria-hidden="true">→</span></button>
         </article>
+        <article class="quiz-card">
+          <div class="card-top"><span>Kuis 03 · OSN SMP</span><span class="number-stamp">03</span></div>
+          <h3>OSN Matematika SMP</h3>
+          <p>Latihan pilihan dari bagian OSN Kabupaten pada PDF OSN SMP 2025, dengan pembahasan singkat.</p>
+          <div class="card-meta"><span>10 soal</span><span>Pilihan ganda</span></div>
+          <button class="primary" type="button" data-start="osnSmp">Mulai kuis <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="quiz-card">
+          <div class="card-top"><span>Kuis 04 · OSN SD</span><span class="number-stamp">04</span></div>
+          <h3>OSN Matematika SD</h3>
+          <p>Latihan pilihan dari bagian OSN Kabupaten pada PDF OSN SD 2025, lengkap dengan pembahasan.</p>
+          <div class="card-meta"><span>10 soal</span><span>Pilihan ganda</span></div>
+          <button class="primary" type="button" data-start="osnSd">Mulai kuis <span aria-hidden="true">→</span></button>
+        </article>
       </div>
-      <p class="note">Kuis 1 mengikuti isi PDF yang kamu lampirkan. Kuis 2 adalah soal latihan orisinal bergaya olimpiade, bukan soal resmi ITMC.</p>
+      <p class="note">Kuis 1 mengikuti PDF matematika Level 4. Kuis 2 adalah latihan orisinal bergaya olimpiade, bukan soal resmi ITMC. Kuis 3 dan 4 mengambil bagian OSN Kabupaten Matematika dari PDF SMP dan SD.</p>
     </section>
 
     <section id="quizView" class="hidden" aria-label="Kuis">
@@ -279,6 +293,38 @@
           { packet: "Laju", q: "Lima mesin identik membuat 5 mainan dalam 5 menit. Dengan laju yang sama, berapa lama waktu yang diperlukan 100 mesin untuk membuat 100 mainan?", options: ["5 menit", "20 menit", "100 menit", "500 menit"], answer: 0, explain: "Lima mesin membuat 5 mainan dalam 5 menit berarti setiap mesin membuat satu mainan dalam 5 menit. Jadi 100 mesin dapat membuat 100 mainan secara bersamaan dalam 5 menit." },
           { packet: "Keterbagian", q: "Bilangan tiga digit 4a2 habis dibagi 4 dan 3. Jika a adalah digit, bilangan terbesar yang mungkin adalah ...", options: ["432", "452", "472", "492"], answer: 3, explain: "Agar habis dibagi 4, dua digit terakhir a2 harus habis dibagi 4. Agar habis dibagi 3, jumlah digit 4 + a + 2 harus kelipatan 3. Nilai a terbesar yang memenuhi keduanya adalah 9, sehingga bilangan terbesar 492." },
           { packet: "Kombinatorika", q: "Pada kisi persegi panjang, seseorang berjalan dari sudut kiri bawah ke sudut kanan atas melalui rute terpendek. Kisi itu terdiri dari 3 langkah mendatar dan 2 langkah tegak. Berapa banyak rute terpendek yang berbeda?", options: ["6", "8", "10", "12"], answer: 2, explain: "Setiap rute terdiri dari 5 langkah: 3 mendatar dan 2 tegak. Pilih 2 dari 5 posisi untuk langkah tegak, sehingga banyak rute = C(5,2) = 10." },
+        ]
+      },
+      osnSmp: {
+        kicker: "Kuis 03 · OSN SMP 2025",
+        title: "OSN Matematika SMP",
+        questions: [
+          { packet: "OSN Kabupaten · Nomor 1", q: "Barisan 1, 2, 3, 4, 6, 7, 8, 9, 11, ... dibentuk dari bilangan bulat positif dengan menghilangkan semua kelipatan 5. Suku ke-2025 adalah ...", options: ["2430", "2530", "2531", "2532"], answer: 2, explain: "Setiap kelompok 5 bilangan menyumbang 4 suku. Sebanyak 506 kelompok pertama memuat 2024 suku hingga bilangan 2530. Maka suku berikutnya adalah 2531." },
+          { packet: "OSN Kabupaten · Nomor 2", q: "Jika a = [(-1)<sup>4</sup>×4 + (-1)<sup>3</sup>×3 + (-1)<sup>2</sup>×2 + (-1)×1] ÷ 2<sup>3</sup>, nilai (a + √a)/(a − √a) adalah ...", options: ["−3", "−1/3", "1/3", "3"], answer: 0, explain: "Pembilang definisi a bernilai 4 − 3 + 2 − 1 = 2, sehingga a = 1/4 dan √a = 1/2. Maka (3/4)/(−1/4) = −3." },
+          { packet: "OSN Kabupaten · Nomor 3", q: "Dua bilangan bulat positif berjumlah 40 dan memiliki KPK 48. FPB kedua bilangan itu adalah ...", options: ["8", "12", "16", "24"], answer: 0, explain: "Pasangan 16 dan 24 berjumlah 40. KPK-nya 48 dan FPB-nya 8, jadi nilai yang diminta adalah 8." },
+          { packet: "OSN Kabupaten · Nomor 4", q: "Enam bilangan prima kurang dari 160 membentuk barisan aritmetika dengan beda lebih dari 1. Jumlah keenam bilangan itu adalah ...", options: ["240", "300", "492", "926"], answer: 2, explain: "Barisan 7, 37, 67, 97, 127, 157 terdiri dari enam bilangan prima di bawah 160 dan memiliki beda 30. Jumlahnya 492." },
+          { packet: "OSN Kabupaten · Nomor 5", q: "Banyak pasangan terurut bilangan bulat (x, y), dengan −5 ≤ x ≤ 5 dan −5 ≤ y ≤ 5, yang memenuhi 10 ≤ x<sup>2</sup> + y<sup>2</sup> ≤ 30 adalah ...", options: ["10", "25", "34", "68"], answer: 3, explain: "Hitung pasangan untuk |x| = 0, 1, 2, 3, 4, 5. Banyaknya berturut-turut 4, 12, 12, 16, 14, dan 10. Totalnya 68 pasangan terurut." },
+          { packet: "OSN Kabupaten · Nomor 7", q: "Bilangan Super Ganjil adalah bilangan positif yang semua digitnya ganjil. Jumlah semua bilangan Super Ganjil yang kurang dari 1000 adalah ...", options: ["45130", "55250", "60125", "70775"], answer: 3, explain: "Jumlah bilangan 1 digit adalah 25, 2 digit adalah 1.375, dan 3 digit adalah 69.375. Jumlah seluruhnya 25 + 1.375 + 69.375 = 70.775." },
+          { packet: "OSN Kabupaten · Nomor 8", q: "Ana, Bona, dan Cinta menerima uang pecahan Rp5.000, Rp10.000, dan Rp20.000. Ana menerima x lembar Rp5.000, y lembar Rp10.000, z lembar Rp20.000; Bona menerima y, z, x lembar; Cinta menerima z, x, y lembar. Jika total uang mereka Rp700.000, pernyataan yang benar adalah ...", options: ["Ana menerima tepat 20 lembar uang.", "Bona menerima uang dengan nilai terbesar.", "Cinta menerima uang dengan nilai terkecil.", "Jumlah lembar Rp10.000 yang mereka terima sama."], answer: 0, explain: "Jumlah nilai uang mereka adalah (5.000 + 10.000 + 20.000)(x + y + z) = 700.000. Jadi x + y + z = 20. Ana menerima x + y + z lembar, tepat 20 lembar." },
+          { packet: "OSN Kabupaten · Nomor 9", q: "Diketahui p dan q bilangan bulat positif dengan p − 1 = (k<sup>2</sup> − 4k − 3)<sup>2</sup> dan q − 1 = (k<sup>2</sup> − 4k − 5)<sup>2</sup>. Jika pq bilangan prima, nilai p<sup>2</sup> + q<sup>2</sup> adalah ...", options: ["10", "26", "122", "1370"], answer: 1, explain: "Misalkan t = k<sup>2</sup> − 4k − 3. Maka p − 1 = t<sup>2</sup> dan q − 1 = (t − 2)<sup>2</sup>. Karena pq prima, salah satu p atau q harus 1; persamaan memberi pasangan {p,q} = {1,5}. Jadi p<sup>2</sup> + q<sup>2</sup> = 26." },
+          { packet: "OSN Kabupaten · Nomor 11", q: "Barisan geometri 80, x, y, z, 3125 memiliki rasio yang sama. Nilai terkecil yang mungkin dari x − y + z adalah ...", options: ["−3120", "−1950", "480", "950"], answer: 1, explain: "Jika r rasio, 80r<sup>4</sup> = 3125 sehingga r = ±2,5. Untuk r = −2,5, diperoleh x = −200, y = 500, z = −1250 dan x − y + z = −1950, nilai yang lebih kecil." },
+          { packet: "OSN Kabupaten · Nomor 12", q: "Bilangan segi lima ke-0, ke-1, ke-2, dan ke-3 berturut-turut adalah 1, 5, 12, dan 22. Bilangan segi lima yang paling dekat dengan 2025 adalah bilangan segi lima ke-...", options: ["30", "33", "36", "39"], answer: 2, explain: "Pola ini memiliki rumus P<sub>n</sub> = (3n<sup>2</sup> + 5n + 2)/2. P<sub>35</sub> = 1926 dan P<sub>36</sub> = 2035. Nilai 2035 hanya berjarak 10 dari 2025, jadi indeksnya 36." },
+        ]
+      },
+      osnSd: {
+        kicker: "Kuis 04 · OSN SD 2025",
+        title: "OSN Matematika SD",
+        questions: [
+          { packet: "OSN Kabupaten · Nomor 1", q: "Urutkan tiga nilai terkecil hingga terbesar dari 75%, 0,745, 67/100, dan 2/3.", options: ["2/3; 67/100; 0,745; 75%", "67/100; 2/3; 0,745; 75%", "2/3; 67/100; 75%; 0,745", "67/100; 2/3; 75%; 0,745"], answer: 0, explain: "Dalam bentuk desimal: 2/3 ≈ 0,666..., 67/100 = 0,67, 0,745 = 0,745, dan 75% = 0,75. Urutannya seperti pilihan A." },
+          { packet: "OSN Kabupaten · Nomor 2", q: "Rifky memiliki Rp50.000. Uang itu dipakai membeli kue seharga Rp10.000 per bungkus. Setiap bungkus berisi 3 kue. Paling banyak kue yang dapat dibeli Rifky adalah ...", options: ["3", "5", "12", "15"], answer: 3, explain: "Rp50.000 cukup untuk membeli 5 bungkus. Karena setiap bungkus berisi 3 kue, banyak kue = 5 × 3 = 15." },
+          { packet: "OSN Kabupaten · Nomor 3", q: "Kubus dengan panjang rusuk 4 cm dicat merah pada seluruh permukaannya, lalu dipotong menjadi kubus-kubus kecil bersisi 1 cm. Banyak kubus kecil yang tepat memiliki dua sisi merah adalah ...", options: ["16", "24", "32", "48"], answer: 1, explain: "Pada setiap rusuk kubus besar ada 4 − 2 = 2 kubus kecil di bagian tengah rusuk yang terkena cat pada tepat dua sisi. Ada 12 rusuk, jadi 12 × 2 = 24 kubus." },
+          { packet: "OSN Kabupaten · Nomor 4", q: "Pada gambar kisi, luas persegi P adalah 2 cm<sup>2</sup>. Luas bangun ABCDEFGH adalah ...", options: ["38 cm<sup>2</sup>", "40 cm<sup>2</sup>", "42 cm<sup>2</sup>", "44 cm<sup>2</sup>"], answer: 1, explain: "Bangun dapat dibagi menjadi tiga bagian. Luasnya berturut-turut 10, 6, dan 4 kali luas P. Total = (10 + 6 + 4) × 2 = 40 cm<sup>2</sup>." },
+          { packet: "OSN Kabupaten · Nomor 5", q: "Data banyak jawaban benar dari 10 siswa adalah 10, 12, 8, 15, 17, 18, 25, 30, 35, dan 40. Rata-ratanya adalah ...", options: ["12", "18", "21", "3"], answer: 2, explain: "Jumlah semua data = 210. Rata-rata = 210 ÷ 10 = 21." },
+          { packet: "OSN Kabupaten · Nomor 6", q: "Amir berangkat ke sekolah pukul 06.15 dengan sepeda berkecepatan 10 km/jam. Jarak rumah ke sekolah 3 km. Amir tiba pukul ...", options: ["06.24", "06.33", "06.44", "06.55"], answer: 1, explain: "Waktu tempuh = 3 ÷ 10 jam = 0,3 jam = 18 menit. Pukul 06.15 ditambah 18 menit adalah 06.33." },
+          { packet: "OSN Kabupaten · Nomor 7", q: "Ada 10 kartu bilangan prima pertama. Banyak cara mengambil 2 kartu agar jumlah bilangannya ganjil adalah ...", options: ["90", "10", "9", "5"], answer: 2, explain: "Jumlah ganjil terjadi jika satu bilangan genap dan satu ganjil. Satu-satunya bilangan prima genap adalah 2; sembilan kartu lainnya bernilai prima ganjil. Jadi ada 9 pasangan." },
+          { packet: "OSN Kabupaten · Nomor 8", q: "Sebuah tim terdiri dari 3 siswa yang dipilih dari 4 siswa terbaik di kelas. Banyak tim berbeda yang dapat dibentuk adalah ...", options: ["4", "6", "12", "24"], answer: 0, explain: "Urutan pemilihan tidak penting. Banyak pilihan = kombinasi 3 dari 4 = 4." },
+          { packet: "OSN Kabupaten · Nomor 9", q: "Lina memiliki tiga kotak pensil. Kotak pertama berisi 24 pensil, kotak kedua berisi tiga kali isi kotak pertama, dan kotak ketiga berisi setengah isi kotak kedua. Jumlah pensil semuanya adalah ...", options: ["96", "120", "132", "144"], answer: 2, explain: "Kotak kedua berisi 3 × 24 = 72 pensil. Kotak ketiga berisi 72 ÷ 2 = 36. Total = 24 + 72 + 36 = 132 pensil." },
+          { packet: "OSN Kabupaten · Nomor 10", q: "Suhu di Antartika pukul 04.00 adalah −48 °C. Dua jam kemudian suhu naik 2 °C. Berapa suhu pada pukul 06.00?", options: ["−50 °C", "−47 °C", "−46 °C", "−43 °C"], answer: 2, explain: "Suhu naik 2 derajat dari −48 °C: −48 + 2 = −46 °C." },
         ]
       }
     };
