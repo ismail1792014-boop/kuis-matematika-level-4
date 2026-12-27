@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f3f1">
+  <title>Kuis Matematika Level 4</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3f3f1;
+      --white: #fff;
+      --ink: #111;
+      --muted: #666;
+      --line: #d7d7d3;
+      --soft: #e9e9e6;
+      --dark-soft: #242424;
+      --ok: #e7eee7;
+      --bad: #f2e8e8;
+      --radius: 18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    button { font: inherit; }
+    .topbar {
+      min-height: 68px; display: flex; align-items: center; justify-content: space-between;
+      padding: 12px clamp(18px, 5vw, 72px); border-bottom: 1px solid var(--line); background: var(--paper);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: .13em; font-weight: 800; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; color: white; background: var(--ink); border-radius: 10px; font-size: 17px; letter-spacing: 0; }
+    .level-tag { color: var(--muted); font-size: 11px; letter-spacing: .12em; font-weight: 750; text-transform: uppercase; }
+    main { width: min(100% - 32px, 1010px); margin: 42px auto 78px; }
+    .hero { position: relative; padding: clamp(27px, 5vw, 54px); overflow: hidden; border-radius: 26px; background: var(--ink); color: var(--white); }
+    .hero::after { content: "∑"; position: absolute; right: 7%; top: -39px; color: rgba(255,255,255,.075); font-family: Georgia, serif; font-size: 220px; pointer-events: none; }
+    .eyebrow { margin: 0 0 14px; color: #bbb; font-size: 11px; letter-spacing: .18em; font-weight: 800; text-transform: uppercase; }
+    h1 { max-width: 650px; margin: 0; font-size: clamp(34px, 6.5vw, 64px); line-height: .99; letter-spacing: -.055em; }
+    .hero-copy { max-width: 570px; margin: 20px 0 0; color: #d0d0d0; font-size: 15px; line-height: 1.7; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 42px 2px 17px; }
+    .section-heading h2 { margin: 0; font-size: 21px; letter-spacing: -.03em; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+    .quiz-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .quiz-card { display: flex; flex-direction: column; min-height: 270px; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .number-stamp { display: grid; place-items: center; width: 34px; height: 34px; color: var(--ink); border: 1px solid var(--line); border-radius: 50%; font-size: 12px; letter-spacing: 0; }
+    .quiz-card h3 { margin: 22px 0 9px; font-size: 21px; line-height: 1.2; letter-spacing: -.035em; }
+    .quiz-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .card-meta { display: flex; gap: 12px; margin: 18px 0 22px; color: #444; font-size: 11px; font-weight: 700; }
+    .card-meta span::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 7px 2px 0; border-radius: 50%; background: currentColor; }
+    .primary, .secondary, .quiet {
+      min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 0 17px; border: 1px solid var(--ink); border-radius: 11px; cursor: pointer; font-size: 13px; font-weight: 750;
+      transition: transform .15s ease, background .15s ease, color .15s ease;
+    }
+    .primary { color: white; background: var(--ink); }
+    .primary:hover { background: #333; transform: translateY(-1px); }
+    .secondary { color: var(--ink); background: white; }
+    .secondary:hover { background: var(--soft); }
+    .quiet { color: var(--ink); border-color: transparent; background: transparent; }
+    .quiet:hover { background: var(--soft); }
+    .quiz-card .primary { align-self: flex-start; margin-top: auto; }
+    .note { margin: 18px 2px 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .hidden { display: none !important; }
+
+    .quiz-shell { overflow: hidden; border: 1px solid var(--line); border-radius: 21px; background: var(--white); }
+    .quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 19px 23px; border-bottom: 1px solid var(--line); }
+    .quiz-name { min-width: 0; }
+    .quiz-name small { display: block; margin-bottom: 5px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .quiz-name strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+    .text-action { padding: 8px 0 8px 10px; border: 0; color: var(--muted); background: transparent; cursor: pointer; font-size: 12px; font-weight: 700; }
+    .text-action:hover { color: var(--ink); }
+    .progress-wrap { padding: 16px 23px 0; }
+    .progress-label { display: flex; justify-content: space-between; margin-bottom: 9px; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .progress-track { height: 5px; overflow: hidden; border-radius: 9px; background: var(--soft); }
+    .progress-fill { height: 100%; border-radius: inherit; background: var(--ink); transition: width .2s ease; }
+    .quiz-layout { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 26px; padding: 24px 23px 26px; }
+    .question-area { min-width: 0; }
+    .question-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .question-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+    .question-title { margin: 0 0 22px; font-size: clamp(19px, 2.7vw, 25px); line-height: 1.55; letter-spacing: -.025em; font-weight: 680; }
+    .choices { display: grid; gap: 10px; }
+    .choice {
+      display: grid; grid-template-columns: 30px 1fr 20px; align-items: center; gap: 12px; width: 100%; min-height: 58px;
+      padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: white; text-align: left; cursor: pointer;
+    }
+    .choice:hover { border-color: #777; background: #fafaf9; }
+    .choice[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: #f5f5f3; }
+    .choice-letter { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid var(--line); border-radius: 8px; color: #555; font-size: 11px; font-weight: 800; }
+    .choice[aria-pressed="true"] .choice-letter { color: white; border-color: var(--ink); background: var(--ink); }
+    .choice-text { font-size: 14px; line-height: 1.5; }
+    .choice-check { color: transparent; font-size: 17px; font-weight: 800; }
+    .choice[aria-pressed="true"] .choice-check { color: var(--ink); }
+    .question-nav { padding: 16px; border: 1px solid var(--line); border-radius: 15px; background: #fafaf9; align-self: start; }
+    .question-nav h3 { margin: 0 0 5px; font-size: 12px; }
+    .question-nav p { margin: 0 0 14px; color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .question-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .q-jump { aspect-ratio: 1; padding: 0; border: 1px solid var(--line); border-radius: 8px; color: #555; background: white; cursor: pointer; font-size: 10px; font-weight: 750; }
+    .q-jump:hover { border-color: var(--ink); color: var(--ink); }
+    .q-jump.answered { color: white; border-color: var(--ink); background: var(--ink); }
+    .q-jump.current { outline: 2px solid #777; outline-offset: 2px; }
+    .nav-legend { display: flex; align-items: center; gap: 6px; margin-top: 13px; color: var(--muted); font-size: 9px; }
+    .legend-dot { width: 8px; height: 8px; border: 1px solid var(--line); border-radius: 3px; background: white; }
+    .legend-dot.filled { border-color: var(--ink); background: var(--ink); }
+    .quiz-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 23px; border-top: 1px solid var(--line); background: #fafaf9; }
+    .bottom-left, .bottom-right { display: flex; gap: 8px; }
+
+    .result-hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; padding: clamp(23px, 4vw, 38px); border-radius: 21px; color: white; background: var(--ink); }
+    .result-hero .eyebrow { margin-bottom: 10px; }
+    .result-hero h2 { margin: 0; font-size: clamp(25px, 4vw, 39px); letter-spacing: -.045em; }
+    .result-hero p { margin: 10px 0 0; color: #c7c7c7; font-size: 13px; }
+    .score-ring { display: grid; place-items: center; width: 112px; height: 112px; border: 1px solid #737373; border-radius: 50%; text-align: center; }
+    .score-ring strong { display: block; font-size: 27px; letter-spacing: -.05em; }
+    .score-ring span { display: block; margin-top: 2px; color: #bbb; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 9px; margin: 17px 0 31px; }
+    .result-actions .secondary { background: transparent; }
+    .review-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin: 30px 2px 14px; }
+    .review-heading h3 { margin: 0; font-size: 19px; }
+    .review-heading p { margin: 0; color: var(--muted); font-size: 11px; }
+    .review-list { display: grid; gap: 10px; }
+    .review-item { padding: 17px 19px; border: 1px solid var(--line); border-radius: 13px; background: white; }
+    .review-item.correct { border-left: 4px solid #202020; }
+    .review-item.incorrect { border-left: 4px solid #a0a0a0; }
+    .review-topline { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .review-item h4 { margin: 0 0 10px; font-size: 14px; line-height: 1.55; font-weight: 650; }
+    .review-answer { margin: 4px 0; font-size: 12px; line-height: 1.5; }
+    .review-explain { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--soft); color: #555; font-size: 12px; line-height: 1.65; }
+    footer { margin: 30px 2px 0; color: #777; font-size: 10px; line-height: 1.6; }
+    :focus-visible { outline: 3px solid #858585; outline-offset: 3px; }
+    @media (max-width: 720px) {
+      main { margin-top: 22px; }
+      .quiz-cards { grid-template-columns: 1fr; }
+      .quiz-card { min-height: 235px; }
+      .quiz-layout { grid-template-columns: 1fr; gap: 21px; padding: 20px 16px; }
+      .question-nav { order: 2; }
+      .question-grid { grid-template-columns: repeat(10, 1fr); }
+      .q-jump { border-radius: 7px; }
+      .quiz-top, .progress-wrap { padding-left: 16px; padding-right: 16px; }
+      .quiz-bottom { align-items: stretch; padding: 13px 16px; }
+      .bottom-left, .bottom-right { flex: 1; }
+      .quiz-bottom button { flex: 1; padding-left: 10px; padding-right: 10px; }
+      .result-hero { grid-template-columns: 1fr auto; }
+      .score-ring { width: 86px; height: 86px; }
+      .score-ring strong { font-size: 22px; }
+    }
+    @media (max-width: 430px) {
+      .level-tag { max-width: 125px; text-align: right; line-height: 1.4; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .result-hero { grid-template-columns: 1fr; }
+      .score-ring { width: 76px; height: 76px; }
+      .question-grid { grid-template-columns: repeat(6, 1fr); }
+      .bottom-left .quiet { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">∑</span><span>RUANG LATIHAN<br>MATEMATIKA</span></div>
+    <div class="level-tag">Level 4 · Kelas 7–8</div>
+  </header>
+
+  <main>
+    <section id="homeView">
+      <div class="hero">
+        <p class="eyebrow">Kuis interaktif · hitam putih</p>
+        <h1>Latihan sampai<br>makin yakin.</h1>
+        <p class="hero-copy">Pilih salah satu kuis, kerjakan dengan ritmemu, lalu lihat skor dan pembahasan setelah selesai.</p>
+      </div>
+      <div class="section-heading">
+        <h2>Pilih kuis</h2>
+        <p>Dua kuis terpisah · jawaban dinilai otomatis</p>
+      </div>
+      <div class="quiz-cards">
+        <article class="quiz-card">
+          <div class="card-top"><span>Kuis 01 · dari PDF</span><span class="number-stamp">01</span></div>
+          <h3>Latihan Soal Matematika Level 4</h3>
+          <p>Semua soal dari tiga paket di PDF, lengkap dengan kunci dan pembahasan.</p>
+          <div class="card-meta"><span>30 soal</span><span>Pilihan ganda</span></div>
+          <button class="primary" type="button" data-start="pdf">Mulai kuis <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="quiz-card">
+          <div class="card-top"><span>Kuis 02 · orisinal</span><span class="number-stamp">02</span></div>
+          <h3>ITMC Gaya Olimpiade</h3>
+          <p>Soal baru buatan khusus untuk latihan. Mencakup pola, bilangan, geometri, peluang, dan strategi.</p>
+          <div class="card-meta"><span>10 soal</span><span>Pilihan ganda</span></div>
+          <button class="primary" type="button" data-start="itmc">Mulai kuis <span aria-hidden="true">→</span></button>
+        </article>
+      </div>
+      <p class="note">Kuis 1 mengikuti isi PDF yang kamu lampirkan. Kuis 2 adalah soal latihan orisinal bergaya olimpiade, bukan soal resmi ITMC.</p>
+    </section>
+
+    <section id="quizView" class="hidden" aria-label="Kuis">
+      <div class="quiz-shell">
+        <div class="quiz-top">
+          <div class="quiz-name"><small id="quizKicker"></small><strong id="quizTitle"></strong></div>
+          <button class="text-action" id="backHome" type="button">← Pilih kuis lain</button>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span id="progressText"></span><span id="answeredText"></span></div>
+          <div class="progress-track" role="progressbar" aria-label="Kemajuan kuis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+        <div class="quiz-layout">
+          <section class="question-area" id="questionArea" aria-live="polite"></section>
+          <aside class="question-nav" aria-label="Navigasi soal">
+            <h3>Daftar soal</h3>
+            <p>Tekan nomor untuk pindah soal.</p>
+            <div class="question-grid" id="questionGrid"></div>
+            <div class="nav-legend"><span class="legend-dot filled"></span> sudah dijawab <span class="legend-dot"></span> belum</div>
+          </aside>
+        </div>
+        <div class="quiz-bottom">
+          <div class="bottom-left"><button class="secondary" id="prevButton" type="button">← Sebelumnya</button><button class="quiet" id="clearButton" type="button">Hapus pilihan</button></div>
+          <div class="bottom-right"><button class="secondary" id="nextButton" type="button">Berikutnya →</button><button class="primary" id="finishButton" type="button">Selesai & lihat skor</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultView" class="hidden" aria-label="Hasil kuis">
+      <div class="result-hero">
+        <div><p class="eyebrow">Hasil latihan</p><h2 id="resultTitle"></h2><p id="resultSummary"></p></div>
+        <div class="score-ring"><div><strong id="scoreText"></strong><span>skor</span></div></div>
+      </div>
+      <div class="result-actions"><button class="primary" id="retryButton" type="button">Ulangi kuis</button><button class="secondary" id="resultHomeButton" type="button">Pilih kuis lain</button></div>
+      <div class="review-heading"><h3>Pembahasan</h3><p>Jawaban benar ditandai dengan garis hitam.</p></div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+    <footer>Dirancang untuk latihan mandiri. Kamu bisa kembali ke daftar soal kapan saja sebelum mengumpulkan jawaban.</footer>
+  </main>
+
+  <script>
+    const quizzes = {
+      pdf: {
+        kicker: "Kuis 01 · dari PDF",
+        title: "Latihan Soal Matematika Level 4",
+        questions: [
+          { packet: "Paket 1", q: "Dalam kompetisi 40 soal, jawaban benar mendapat +4, salah mendapat −2, dan tidak dijawab mendapat −1. Raka menjawab 36 soal dan mendapat skor 104. Berapa banyak jawaban Raka yang benar?", options: ["26 soal", "28 soal", "30 soal", "32 soal"], answer: 2, explain: "Empat soal kosong memberi skor −4, jadi skor dari 36 soal yang dijawab adalah 108. Jika b benar, maka 4b − 2(36 − b) = 108. Hasilnya b = 30." },
+          { packet: "Paket 1", q: "Proyek jalan direncanakan selesai dalam 30 hari oleh 16 pekerja. Setelah bekerja 12 hari, proyek berhenti selama 6 hari. Agar tetap selesai sesuai jadwal, berapa pekerja tambahan yang dibutuhkan?", options: ["6 pekerja", "8 pekerja", "12 pekerja", "24 pekerja"], answer: 1, explain: "Sisa waktu kerja hanya 30 − 12 − 6 = 12 hari. Sisa pekerjaan setara 16 × 18 = 288 hari-orang, sehingga perlu 288 ÷ 12 = 24 pekerja. Tambahan yang dibutuhkan 24 − 16 = 8." },
+          { packet: "Paket 1", q: "Harga sebuah tas dinaikkan 20% dari harga awal, lalu harga baru didiskon 25%. Harga akhirnya Rp270.000. Berapa harga awal tas?", options: ["Rp280.000", "Rp285.000", "Rp295.000", "Rp300.000"], answer: 3, explain: "Misalkan harga awal H. Setelah naik dan didiskon, harga menjadi 1,2 × 0,75 × H = 0,9H. Jadi H = Rp270.000 ÷ 0,9 = Rp300.000." },
+          { packet: "Paket 1", q: "Suatu barisan memiliki rumus suku ke-n, U<sub>n</sub> = 3n<sup>2</sup> − 2n. Berapa selisih suku ke-6 dan suku ke-4?", options: ["56", "60", "64", "68"], answer: 0, explain: "U<sub>6</sub> = 3(6<sup>2</sup>) − 2(6) = 96 dan U<sub>4</sub> = 3(4<sup>2</sup>) − 2(4) = 40. Selisihnya 96 − 40 = 56." },
+          { packet: "Paket 1", q: "Empat tahun yang lalu, umur ayah sama dengan 4 kali umur anaknya. Jumlah umur mereka sekarang 58 tahun. Berapa umur ayah 5 tahun yang akan datang?", options: ["44 tahun", "46 tahun", "49 tahun", "53 tahun"], answer: 2, explain: "Empat tahun lalu jumlah umur mereka 58 − 8 = 50. Jika umur anak saat itu x, umur ayah 4x, sehingga 5x = 50 dan x = 10. Ayah berumur 40 saat itu, 44 sekarang, lalu 49 lima tahun lagi." },
+          { packet: "Paket 1", q: "Sebuah kapal berlayar 16 km ke timur, lalu 10 km ke utara, kemudian 8 km lagi ke timur. Berapa jarak terpendek dari titik awal ke titik akhir?", options: ["26 km", "28 km", "30 km", "34 km"], answer: 0, explain: "Perpindahan ke timur totalnya 16 + 8 = 24 km dan ke utara 10 km. Jarak lurus = √(24<sup>2</sup> + 10<sup>2</sup>) = √676 = 26 km." },
+          { packet: "Paket 1", q: "Pada segitiga ABC, DE sejajar BC. D berada pada AB dengan AD = 6 cm dan DB = 4 cm. Jika DE = 9 cm, berapa panjang BC?", options: ["13,5 cm", "15 cm", "16 cm", "18 cm"], answer: 1, explain: "AB = 6 + 4 = 10 cm. Karena segitiga ADE dan ABC sebangun, DE/BC = AD/AB = 6/10. Maka BC = 9 × 10 ÷ 6 = 15 cm." },
+          { packet: "Paket 1", q: "Sebuah bak berbentuk tabung berdiameter 140 cm dan tinggi 100 cm terisi air sebanyak 3/4 bagian. Air dialirkan keluar dengan debit 11 liter per menit. Berapa menit sampai air habis? (π = 22/7)", options: ["90 menit", "95 menit", "100 menit", "105 menit"], answer: 3, explain: "Jari-jari 70 cm. Volume penuh = (22/7) × 70<sup>2</sup> × 100 = 1.540 liter. Airnya 3/4 × 1.540 = 1.155 liter. Waktu = 1.155 ÷ 11 = 105 menit." },
+          { packet: "Paket 1", q: "Nilai ulangan 25 siswa adalah: nilai 60 diperoleh 4 siswa, 70 diperoleh 6 siswa, 80 diperoleh 8 siswa, 90 diperoleh 4 siswa, dan 100 diperoleh 3 siswa. Berapa selisih antara mean dan median?", options: ["1,2", "1,4", "1,6", "2,0"], answer: 2, explain: "Jumlah nilai = 1.960, jadi mean = 1.960 ÷ 25 = 78,4. Data ke-13 berada pada kelompok nilai 80, jadi median = 80. Selisihnya 80 − 78,4 = 1,6." },
+          { packet: "Paket 1", q: "Dalam kotak terdapat 5 bola merah, 7 bola biru, dan 8 bola putih. Jika diambil satu bola secara acak, berapa peluang terambil bola yang bukan biru?", options: ["2/5", "13/20", "7/10", "3/4"], answer: 1, explain: "Jumlah bola bukan biru = 5 + 8 = 13 dari total 20 bola. Peluangnya 13/20." },
+          { packet: "Paket 2", q: "Suhu ruang pendingin mula-mula −6 °C. Setelah mesin dimatikan, suhu naik 2,5 °C setiap 15 menit. Berapa suhu setelah mesin mati selama 1 jam 30 menit?", options: ["6 °C", "9 °C", "12 °C", "15 °C"], answer: 1, explain: "Satu jam 30 menit adalah 90 menit, atau 6 periode 15 menit. Suhu naik 6 × 2,5 = 15 °C. Suhu akhir = −6 + 15 = 9 °C." },
+          { packet: "Paket 2", q: "Persediaan pakan cukup untuk 120 ekor ayam selama 18 hari. Jika ditambah 24 ekor ayam dengan porsi sama, berapa hari pakan itu akan habis?", options: ["12 hari", "14 hari", "15 hari", "16 hari"], answer: 2, explain: "Persediaan setara 120 × 18 = 2.160 hari-ayam. Untuk 144 ayam, lama persediaan = 2.160 ÷ 144 = 15 hari." },
+          { packet: "Paket 2", q: "Pedagang membeli 2 karung beras dengan harga total Rp1.200.000. Setiap karung berisi 50 kg. Jika ia ingin untung 20% dari total harga beli, berapa harga jual beras per kilogram?", options: ["Rp13.800", "Rp14.000", "Rp14.200", "Rp14.400"], answer: 3, explain: "Total beras 100 kg. Harga jual total agar untung 20% adalah Rp1.200.000 × 1,2 = Rp1.440.000. Per kilogram: Rp1.440.000 ÷ 100 = Rp14.400." },
+          { packet: "Paket 2", q: "Diketahui A = 3x − 2y + 5 dan B = x + 4y − 3. Bentuk paling sederhana dari 2A − B adalah ...", options: ["5x − 8y + 13", "5x + 2y + 7", "5x − 8y + 7", "7x − 8y + 13"], answer: 0, explain: "2A − B = (6x − 4y + 10) − (x + 4y − 3) = 5x − 8y + 13." },
+          { packet: "Paket 2", q: "Panjang persegi panjang adalah (3x + 2) cm dan lebarnya (2x − 1) cm. Kelilingnya 62 cm. Berapa luasnya?", options: ["180 cm<sup>2</sup>", "200 cm<sup>2</sup>", "220 cm<sup>2</sup>", "240 cm<sup>2</sup>"], answer: 2, explain: "Panjang + lebar = 31, jadi (3x + 2) + (2x − 1) = 31 dan x = 6. Panjang 20 cm, lebar 11 cm, sehingga luasnya 220 cm<sup>2</sup>." },
+          { packet: "Paket 2", q: "Segitiga ABC siku-siku di B dengan AB = 9 cm dan BC = 12 cm. Segitiga ACD siku-siku di C dan AD = 17 cm. Berapa panjang CD?", options: ["6 cm", "8 cm", "10 cm", "15 cm"], answer: 1, explain: "Pada segitiga ABC, AC = √(9<sup>2</sup> + 12<sup>2</sup>) = 15 cm. Pada segitiga ACD, CD = √(17<sup>2</sup> − 15<sup>2</sup>) = 8 cm." },
+          { packet: "Paket 2", q: "Pada saat yang sama, seorang siswa setinggi 150 cm memiliki bayangan 1,2 m. Jika bayangan tiang bendera 6 m, berapa tinggi tiang itu?", options: ["6,5 meter", "7,0 meter", "7,2 meter", "7,5 meter"], answer: 3, explain: "Tinggi siswa 1,5 m. Dengan kesebangunan, tinggi tiang/6 = 1,5/1,2. Tinggi tiang = 6 × 1,5 ÷ 1,2 = 7,5 m." },
+          { packet: "Paket 2", q: "Tenda berbentuk prisma segitiga memiliki alas segitiga 2,4 m dan tinggi segitiga 1,5 m. Panjang tenda 3 m. Berapa volume udara di dalam tenda?", options: ["5,4 m<sup>3</sup>", "7,2 m<sup>3</sup>", "9,0 m<sup>3</sup>", "10,8 m<sup>3</sup>"], answer: 0, explain: "Luas penampang segitiga = 1/2 × 2,4 × 1,5 = 1,8 m<sup>2</sup>. Volume prisma = 1,8 × 3 = 5,4 m<sup>3</sup>." },
+          { packet: "Paket 2", q: "Dari 180 siswa, 35% paling menyukai novel, 30% komik, dan 20% sains. Berapa siswa yang paling menyukai buku sejarah?", options: ["18 siswa", "24 siswa", "27 siswa", "36 siswa"], answer: 2, explain: "Persentase sejarah = 100% − 35% − 30% − 20% = 15%. Banyak siswa = 15% × 180 = 27." },
+          { packet: "Paket 2", q: "Dua buah dadu bersisi 6 dilempar bersama-sama. Berapa peluang jumlah kedua mata dadu sama dengan 9?", options: ["1/12", "1/9", "1/6", "1/4"], answer: 1, explain: "Ada 36 pasangan hasil yang mungkin. Jumlah 9 muncul pada (3,6), (4,5), (5,4), dan (6,3), yaitu 4 hasil. Peluang = 4/36 = 1/9." },
+          { packet: "Paket 3", q: "Berapakah nilai (1 − 1/2) × (1 − 1/3) × (1 − 1/4) × ... × (1 − 1/20)?", options: ["1/20", "1/19", "19/20", "1/10"], answer: 0, explain: "Setiap faktor dapat ditulis (k − 1)/k. Hasilnya 1/2 × 2/3 × 3/4 × ... × 19/20. Faktor berurutan saling mencoret dan tersisa 1/20." },
+          { packet: "Paket 3", q: "Pipa A dapat mengisi kolam penuh dalam 6 jam dan pipa B dalam 3 jam. Jika keduanya dibuka bersama-sama, berapa lama kolam terisi penuh?", options: ["1,5 jam", "2 jam", "3 jam", "4,5 jam"], answer: 1, explain: "Dalam satu jam, kedua pipa mengisi 1/6 + 1/3 = 1/2 kolam. Jadi waktu untuk satu kolam penuh adalah 2 jam." },
+          { packet: "Paket 3", q: "Sebanyak 200 mL larutan gula memiliki kadar gula 15%. Jika ditambah 50 mL air murni, berapa persen kadar gula yang baru?", options: ["10%", "11%", "12%", "12,5%"], answer: 2, explain: "Gula murni mula-mula 15% × 200 = 30 mL. Volume larutan baru 250 mL, jadi kadarnya 30/250 × 100% = 12%." },
+          { packet: "Paket 3", q: "Jika x + y = 9 dan xy = 14, berapakah nilai x<sup>2</sup> + y<sup>2</sup>?", options: ["45", "49", "51", "53"], answer: 3, explain: "Gunakan (x + y)<sup>2</sup> = x<sup>2</sup> + 2xy + y<sup>2</sup>. Maka x<sup>2</sup> + y<sup>2</sup> = 9<sup>2</sup> − 2(14) = 53." },
+          { packet: "Paket 3", q: "Harga 3 buku dan 2 pulpen adalah Rp31.000. Harga satu buku Rp2.000 lebih mahal daripada satu pulpen. Berapa harga satu buku ditambah satu pulpen?", options: ["Rp11.000", "Rp12.000", "Rp13.000", "Rp14.000"], answer: 1, explain: "Misalkan harga pulpen p, maka harga buku p + 2.000. Dari 3(p + 2.000) + 2p = 31.000, diperoleh p = 5.000 dan harga buku 7.000. Jumlahnya Rp12.000." },
+          { packet: "Paket 3", q: "Tangga panjang 10 m disandarkan pada dinding. Jarak kaki tangga ke dinding mula-mula 6 m. Kaki tangga kemudian digeser menjauhi dinding 2 m. Berapa meter ujung atas tangga turun?", options: ["1 meter", "1,5 meter", "2 meter", "2,5 meter"], answer: 2, explain: "Tinggi awal = √(10<sup>2</sup> − 6<sup>2</sup>) = 8 m. Jarak baru dari dinding 8 m, jadi tinggi baru = √(10<sup>2</sup> − 8<sup>2</sup>) = 6 m. Ujung atas turun 2 m." },
+          { packet: "Paket 3", q: "Dua garis AB dan DC sejajar dan berpotongan silang di O. Diketahui AB = 12 cm, AO = 8 cm, dan OC = 6 cm. Berapa panjang DC?", options: ["6 cm", "7,5 cm", "8 cm", "9 cm"], answer: 3, explain: "Segitiga AOB dan COD sebangun. Perbandingan AO/OC = AB/DC, jadi 8/6 = 12/DC. Maka DC = 9 cm." },
+          { packet: "Paket 3", q: "Bangun gabungan terdiri dari kubus bersisi 12 cm dan limas segiempat di atasnya. Tinggi seluruh bangun 20 cm. Berapa volume seluruh bangun?", options: ["2.112 cm<sup>3</sup>", "2.208 cm<sup>3</sup>", "2.304 cm<sup>3</sup>", "2.880 cm<sup>3</sup>"], answer: 0, explain: "Volume kubus = 12<sup>3</sup> = 1.728 cm<sup>3</sup>. Tinggi limas 20 − 12 = 8 cm, sehingga volumenya 1/3 × 12 × 12 × 8 = 384 cm<sup>3</sup>. Total = 2.112 cm<sup>3</sup>." },
+          { packet: "Paket 3", q: "Nilai ulangan 65, 75, 85, dan 95 masing-masing diperoleh 3, 5, x, dan 2 siswa. Jika rata-rata seluruh nilai adalah 80, berapa nilai x?", options: ["6 siswa", "7 siswa", "8 siswa", "9 siswa"], answer: 2, explain: "Jumlah nilai = 65×3 + 75×5 + 85x + 95×2 = 760 + 85x. Total siswa = 10 + x. Persamaan rata-rata: 760 + 85x = 80(10 + x), sehingga x = 8." },
+          { packet: "Paket 3", q: "Sebuah dadu bersisi 6 dan sekeping koin (sisi Angka dan Gambar) dilempar bersama. Berapa peluang dadu menunjukkan angka genap dan koin menunjukkan Gambar?", options: ["1/12", "1/8", "1/6", "1/4"], answer: 3, explain: "Ada 6 × 2 = 12 hasil sama mungkin. Tiga hasil memenuhi syarat: (2, Gambar), (4, Gambar), dan (6, Gambar). Peluang = 3/12 = 1/4." },
+        ]
+      },
+      itmc: {
+        kicker: "Kuis 02 · soal orisinal",
+        title: "ITMC Gaya Olimpiade",
+        questions: [
+          { packet: "Bilangan", q: "Sebuah bilangan dua digit memiliki jumlah digit 11. Jika urutan digitnya dibalik, bilangan baru 27 lebih kecil daripada bilangan semula. Bilangan semula adalah ...", options: ["74", "83", "92", "65"], answer: 0, explain: "Misalkan digit puluhan a dan satuan b. a + b = 11 dan selisih kedua bilangan adalah 9(a − b) = 27, jadi a − b = 3. Maka a = 7 dan b = 4, sehingga bilangannya 74." },
+          { packet: "Pola sisa", q: "Bilangan bulat positif terkecil yang jika dibagi 5 bersisa 2 dan jika dibagi 7 bersisa 3 adalah ...", options: ["12", "17", "22", "27"], answer: 1, explain: "Bilangan yang bersisa 2 saat dibagi 5 adalah 2, 7, 12, 17, ... Dari daftar itu, 17 bersisa 3 saat dibagi 7. Jadi jawabannya 17." },
+          { packet: "Strategi", q: "Sebuah persegi panjang memiliki keliling 50 cm. Jika panjang dan lebarnya bilangan bulat positif, berapa luas terbesar yang mungkin?", options: ["144 cm<sup>2</sup>", "150 cm<sup>2</sup>", "156 cm<sup>2</sup>", "160 cm<sup>2</sup>"], answer: 2, explain: "Keliling 50 berarti panjang + lebar = 25. Pasangan bilangan bulat yang paling dekat adalah 12 dan 13, yang menghasilkan luas terbesar: 12 × 13 = 156 cm<sup>2</sup>." },
+          { packet: "Pola bilangan", q: "Tentukan suku berikutnya dari barisan 2, 5, 11, 23, 47, ...", options: ["91", "93", "95", "97"], answer: 2, explain: "Setiap suku diperoleh dengan mengalikan suku sebelumnya dengan 2 lalu menambahkan 1: 2→5→11→23→47. Jadi berikutnya 47×2 + 1 = 95." },
+          { packet: "Peluang", q: "Sebuah kantong berisi 3 kelereng merah dan 2 biru. Dua kelereng diambil berurutan tanpa dikembalikan. Peluang mendapat tepat satu merah dan satu biru adalah ...", options: ["2/5", "3/5", "1/2", "3/4"], answer: 1, explain: "Peluang merah lalu biru = 3/5 × 2/4 = 3/10. Peluang biru lalu merah juga 2/5 × 3/4 = 3/10. Total peluang = 3/5." },
+          { packet: "Geometri", q: "Sebuah segitiga memiliki panjang sisi 13 cm, 14 cm, dan 15 cm. Berapa luas segitiga tersebut?", options: ["72 cm<sup>2</sup>", "78 cm<sup>2</sup>", "84 cm<sup>2</sup>", "90 cm<sup>2</sup>"], answer: 2, explain: "Setengah kelilingnya s = (13 + 14 + 15)/2 = 21. Dengan rumus Heron, luas = √[21(21−13)(21−14)(21−15)] = √(21×8×7×6) = 84 cm<sup>2</sup>." },
+          { packet: "Pecahan", q: "Berapakah nilai 1/2 + 1/3 + 1/4 + 1/5 + 1/6?", options: ["1,35", "1,4", "1,45", "1,5"], answer: 2, explain: "Samakan penyebut menjadi 60: 30/60 + 20/60 + 15/60 + 12/60 + 10/60 = 87/60 = 29/20 = 1,45." },
+          { packet: "Laju", q: "Lima mesin identik membuat 5 mainan dalam 5 menit. Dengan laju yang sama, berapa lama waktu yang diperlukan 100 mesin untuk membuat 100 mainan?", options: ["5 menit", "20 menit", "100 menit", "500 menit"], answer: 0, explain: "Lima mesin membuat 5 mainan dalam 5 menit berarti setiap mesin membuat satu mainan dalam 5 menit. Jadi 100 mesin dapat membuat 100 mainan secara bersamaan dalam 5 menit." },
+          { packet: "Keterbagian", q: "Bilangan tiga digit 4a2 habis dibagi 4 dan 3. Jika a adalah digit, bilangan terbesar yang mungkin adalah ...", options: ["432", "452", "472", "492"], answer: 3, explain: "Agar habis dibagi 4, dua digit terakhir a2 harus habis dibagi 4. Agar habis dibagi 3, jumlah digit 4 + a + 2 harus kelipatan 3. Nilai a terbesar yang memenuhi keduanya adalah 9, sehingga bilangan terbesar 492." },
+          { packet: "Kombinatorika", q: "Pada kisi persegi panjang, seseorang berjalan dari sudut kiri bawah ke sudut kanan atas melalui rute terpendek. Kisi itu terdiri dari 3 langkah mendatar dan 2 langkah tegak. Berapa banyak rute terpendek yang berbeda?", options: ["6", "8", "10", "12"], answer: 2, explain: "Setiap rute terdiri dari 5 langkah: 3 mendatar dan 2 tegak. Pilih 2 dari 5 posisi untuk langkah tegak, sehingga banyak rute = C(5,2) = 10." },
+        ]
+      }
+    };
+
+    const homeView = document.getElementById("homeView");
+    const quizView = document.getElementById("quizView");
+    const resultView = document.getElementById("resultView");
+    let activeQuizKey = null;
+    let currentIndex = 0;
+    let selections = [];
+
+    function show(view) {
+      homeView.classList.toggle("hidden", view !== "home");
+      quizView.classList.toggle("hidden", view !== "quiz");
+      resultView.classList.toggle("hidden", view !== "result");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function currentQuiz() { return quizzes[activeQuizKey]; }
+
+    function startQuiz(key) {
+      activeQuizKey = key;
+      currentIndex = 0;
+      selections = Array(quizzes[key].questions.length).fill(null);
+      document.getElementById("quizKicker").textContent = quizzes[key].kicker;
+      document.getElementById("quizTitle").textContent = quizzes[key].title;
+      renderQuestion();
+      show("quiz");
+    }
+
+    function renderQuestion() {
+      const quiz = currentQuiz();
+      const item = quiz.questions[currentIndex];
+      const total = quiz.questions.length;
+      const answered = selections.filter(value => value !== null).length;
+      document.getElementById("progressText").textContent = `Soal ${String(currentIndex + 1).padStart(2, "0")} dari ${total}`;
+      document.getElementById("answeredText").textContent = `${answered} dijawab`;
+      const percent = Math.round(((currentIndex + 1) / total) * 100);
+      document.getElementById("progressFill").style.width = `${percent}%`;
+      const progress = document.querySelector(".progress-track");
+      progress.setAttribute("aria-valuenow", percent);
+      document.getElementById("questionArea").innerHTML = `
+        <p class="question-tag">${item.packet}</p>
+        <h2 class="question-title">${item.q}</h2>
+        <div class="choices" role="group" aria-label="Pilihan jawaban">
+          ${item.options.map((option, index) => `<button class="choice" type="button" data-choice="${index}" aria-pressed="${selections[currentIndex] === index}"><span class="choice-letter">${String.fromCharCode(65 + index)}</span><span class="choice-text">${option}</span><span class="choice-check" aria-hidden="true">✓</span></button>`).join("")}
+        </div>`;
+      document.querySelectorAll("[data-choice]").forEach(button => button.addEventListener("click", () => {
+        selections[currentIndex] = Number(button.dataset.choice);
+        renderQuestion();
+        document.querySelector(`[data-choice="${selections[currentIndex]}"]`)?.focus();
+      }));
+      renderQuestionGrid();
+      document.getElementById("prevButton").disabled = currentIndex === 0;
+      document.getElementById("prevButton").style.opacity = currentIndex === 0 ? ".45" : "1";
+      document.getElementById("nextButton").disabled = currentIndex === total - 1;
+      document.getElementById("nextButton").style.opacity = currentIndex === total - 1 ? ".45" : "1";
+    }
+
+    function renderQuestionGrid() {
+      document.getElementById("questionGrid").innerHTML = currentQuiz().questions.map((_, index) => {
+        const classes = ["q-jump", selections[index] !== null ? "answered" : "", currentIndex === index ? "current" : ""].filter(Boolean).join(" ");
+        return `<button class="${classes}" type="button" data-jump="${index}" aria-label="Soal ${index + 1}${selections[index] !== null ? ', sudah dijawab' : ', belum dijawab'}" ${currentIndex === index ? 'aria-current="step"' : ""}>${index + 1}</button>`;
+      }).join("");
+      document.querySelectorAll("[data-jump]").forEach(button => button.addEventListener("click", () => {
+        currentIndex = Number(button.dataset.jump);
+        renderQuestion();
+      }));
+    }
+
+    function finishQuiz() {
+      const quiz = currentQuiz();
+      const correct = quiz.questions.reduce((sum, question, index) => sum + (selections[index] === question.answer ? 1 : 0), 0);
+      const total = quiz.questions.length;
+      const answered = selections.filter(value => value !== null).length;
+      const score = Math.round((correct / total) * 100);
+      document.getElementById("resultTitle").textContent = quiz.title;
+      document.getElementById("resultSummary").textContent = `${correct} benar dari ${total} soal · ${answered} soal dijawab`;
+      document.getElementById("scoreText").textContent = `${score}%`;
+      document.getElementById("reviewList").innerHTML = quiz.questions.map((question, index) => {
+        const chosen = selections[index];
+        const isCorrect = chosen === question.answer;
+        const status = chosen === null ? "Belum dijawab" : isCorrect ? "Benar" : "Belum tepat";
+        const chosenText = chosen === null ? "Belum memilih jawaban" : `${String.fromCharCode(65 + chosen)}. ${question.options[chosen]}`;
+        const correctText = `${String.fromCharCode(65 + question.answer)}. ${question.options[question.answer]}`;
+        return `<article class="review-item ${isCorrect ? "correct" : "incorrect"}">
+          <div class="review-topline"><span>Soal ${String(index + 1).padStart(2, "0")} · ${question.packet}</span><span>${status}</span></div>
+          <h4>${question.q}</h4>
+          <p class="review-answer"><strong>Jawabanmu:</strong> ${chosenText}</p>
+          ${isCorrect ? "" : `<p class="review-answer"><strong>Jawaban benar:</strong> ${correctText}</p>`}
+          <p class="review-explain"><strong>Pembahasan:</strong> ${question.explain}</p>
+        </article>`;
+      }).join("");
+      show("result");
+    }
+
+    document.querySelectorAll("[data-start]").forEach(button => button.addEventListener("click", () => startQuiz(button.dataset.start)));
+    document.getElementById("backHome").addEventListener("click", () => show("home"));
+    document.getElementById("resultHomeButton").addEventListener("click", () => show("home"));
+    document.getElementById("retryButton").addEventListener("click", () => startQuiz(activeQuizKey));
+    document.getElementById("prevButton").addEventListener("click", () => { if (currentIndex > 0) { currentIndex--; renderQuestion(); } });
+    document.getElementById("nextButton").addEventListener("click", () => { if (currentIndex < currentQuiz().questions.length - 1) { currentIndex++; renderQuestion(); } });
+    document.getElementById("clearButton").addEventListener("click", () => { selections[currentIndex] = null; renderQuestion(); });
+    document.getElementById("finishButton").addEventListener("click", finishQuiz);
+  </script>
+</body>
+</html>
