@@ -55,7 +55,7 @@
     .candidate-error { grid-column: 1 / -1; margin: -4px 0 0; color: #8a2525; font-size: 12px; }
     .primary, .secondary, .quiet {
       min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 0 17px; border: 1px solid var(--ink); border-radius: 11px; cursor: pointer; font-size: 13px; font-weight: 750;
+      padding: 0 17px; border: 1px solid var(--ink); border-radius: 11px; cursor: pointer; font-size: 13px; font-weight: 750; text-decoration: none;
       transition: transform .15s ease, background .15s ease, color .15s ease;
     }
     .primary { color: white; background: var(--ink); }
@@ -187,7 +187,7 @@
       </div>
       <div class="section-heading">
         <h2>Pilih kuis</h2>
-        <p>Empat kuis terpisah · jawaban dinilai otomatis</p>
+        <p>Empat kuis interaktif · satu tautan ujian</p>
       </div>
       <div class="quiz-cards">
         <article class="quiz-card">
@@ -218,8 +218,15 @@
           <div class="card-meta"><span>10 soal</span><span>Pilihan ganda</span></div>
           <button class="primary" type="button" data-start="osnSd">Mulai kuis <span aria-hidden="true">→</span></button>
         </article>
+        <article class="quiz-card">
+          <div class="card-top"><span>Kuis 05 · E-Ujian</span><span class="number-stamp">05</span></div>
+          <h3>Simulasi OSN-K 2027 · Matematika SMP</h3>
+          <p>Buka daftar Paket 08–10 di akun E-Ujianmu. Ujian dikerjakan di situs E-Ujian.</p>
+          <div class="card-meta"><span>150 menit</span><span>Akun E-Ujian</span></div>
+          <a class="primary" href="https://app.e-ujian.com/exam" target="_blank" rel="noopener noreferrer">Buka di E-Ujian <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
-      <p class="note">Kuis 1 mengikuti PDF matematika Level 4. Kuis 2 adalah latihan orisinal bergaya olimpiade, bukan soal resmi ITMC. Kuis 3 dan 4 mengambil bagian OSN Kabupaten Matematika dari PDF SMP dan SD.</p>
+      <p class="note">Kuis 1 mengikuti PDF matematika Level 4. Kuis 2 adalah latihan orisinal bergaya olimpiade, bukan soal resmi ITMC. Kuis 3 dan 4 mengambil bagian OSN Kabupaten Matematika dari PDF SMP dan SD. Kuis 5 membuka daftar ujian di E-Ujian; login akun E-Ujian diperlukan.</p>
     </section>
 
     <section id="quizView" class="hidden" aria-label="Kuis">
