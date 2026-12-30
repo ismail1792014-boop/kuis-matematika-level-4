@@ -47,6 +47,12 @@
     .quiz-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
     .card-meta { display: flex; gap: 12px; margin: 18px 0 22px; color: #444; font-size: 11px; font-weight: 700; }
     .card-meta span::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 7px 2px 0; border-radius: 50%; background: currentColor; }
+    .candidate-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 320px); align-items: center; gap: 12px 20px; margin: 18px 2px 0; padding: 15px 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--white); }
+    .candidate-copy { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .candidate-copy strong { display: block; margin-bottom: 3px; color: var(--ink); font-size: 13px; }
+    .candidate-input { width: 100%; min-height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: #fff; font: inherit; font-size: 13px; }
+    .candidate-input[aria-invalid="true"] { border-color: #8a2525; }
+    .candidate-error { grid-column: 1 / -1; margin: -4px 0 0; color: #8a2525; font-size: 12px; }
     .primary, .secondary, .quiet {
       min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 0 17px; border: 1px solid var(--ink); border-radius: 11px; cursor: pointer; font-size: 13px; font-weight: 750;
@@ -108,9 +114,15 @@
     .result-hero .eyebrow { margin-bottom: 10px; }
     .result-hero h2 { margin: 0; font-size: clamp(25px, 4vw, 39px); letter-spacing: -.045em; }
     .result-hero p { margin: 10px 0 0; color: #c7c7c7; font-size: 13px; }
+    .result-hero .weakness-text { margin-top: 12px; color: #fff; font-size: 14px; font-weight: 750; }
     .score-ring { display: grid; place-items: center; width: 112px; height: 112px; border: 1px solid #737373; border-radius: 50%; text-align: center; }
     .score-ring strong { display: block; font-size: 27px; letter-spacing: -.05em; }
     .score-ring span { display: block; margin-top: 2px; color: #bbb; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .category-report { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; margin: 15px 0 0; }
+    .category-result { min-width: 0; padding: 12px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+    .category-result span { display: block; margin-bottom: 5px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .category-result strong { font-size: 13px; }
+    .category-result.not-assessed strong { color: #777; font-size: 11px; }
     .result-actions { display: flex; flex-wrap: wrap; gap: 9px; margin: 17px 0 31px; }
     .result-actions .secondary { background: transparent; }
     .review-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin: 30px 2px 14px; }
@@ -128,6 +140,7 @@
     :focus-visible { outline: 3px solid #858585; outline-offset: 3px; }
     @media (max-width: 720px) {
       main { margin-top: 22px; }
+      .candidate-box { grid-template-columns: 1fr; }
       .quiz-cards { grid-template-columns: 1fr; }
       .quiz-card { min-height: 235px; }
       .quiz-layout { grid-template-columns: 1fr; gap: 21px; padding: 20px 16px; }
@@ -141,6 +154,7 @@
       .result-hero { grid-template-columns: 1fr auto; }
       .score-ring { width: 86px; height: 86px; }
       .score-ring strong { font-size: 22px; }
+      .category-report { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 430px) {
       .level-tag { max-width: 125px; text-align: right; line-height: 1.4; }
@@ -165,6 +179,11 @@
         <p class="eyebrow">Kuis interaktif · hitam putih</p>
         <h1>Latihan sampai<br>makin yakin.</h1>
         <p class="hero-copy">Pilih salah satu kuis, kerjakan dengan ritmemu, lalu lihat skor dan pembahasan setelah selesai.</p>
+      </div>
+      <div class="candidate-box">
+        <div class="candidate-copy"><strong>Nama kandidat</strong>Nama ini akan ditampilkan bersama nilai dan evaluasi kategori.</div>
+        <input class="candidate-input" id="candidateName" type="text" maxlength="60" autocomplete="name" placeholder="Tulis nama kandidat" aria-label="Nama kandidat" aria-describedby="candidateError" aria-invalid="false">
+        <p class="candidate-error" id="candidateError" role="alert" hidden>Tulis nama kandidat sebelum memulai kuis.</p>
       </div>
       <div class="section-heading">
         <h2>Pilih kuis</h2>
@@ -231,9 +250,10 @@
 
     <section id="resultView" class="hidden" aria-label="Hasil kuis">
       <div class="result-hero">
-        <div><p class="eyebrow">Hasil latihan</p><h2 id="resultTitle"></h2><p id="resultSummary"></p></div>
-        <div class="score-ring"><div><strong id="scoreText"></strong><span>skor</span></div></div>
+        <div><p class="eyebrow">Hasil latihan</p><h2 id="resultTitle"></h2><p id="resultSummary"></p><p class="weakness-text" id="weaknessText"></p></div>
+        <div class="score-ring"><div><strong id="scoreText"></strong><span>nilai</span></div></div>
       </div>
+      <div class="category-report" id="categoryReport" aria-label="Nilai per kategori"></div>
       <div class="result-actions"><button class="primary" id="retryButton" type="button">Ulangi kuis</button><button class="secondary" id="resultHomeButton" type="button">Pilih kuis lain</button></div>
       <div class="review-heading"><h3>Pembahasan</h3><p>Jawaban benar ditandai dengan garis hitam.</p></div>
       <div class="review-list" id="reviewList"></div>
@@ -246,6 +266,7 @@
       pdf: {
         kicker: "Kuis 01 · dari PDF",
         title: "Latihan Soal Matematika Level 4",
+        categories: ["aritmatika", "aritmatika", "aritmatika", "aljabar", "aljabar", "geometri", "geometri", "geometri", "aritmatika", "kombinatorika", "aritmatika", "aritmatika", "aritmatika", "aljabar", "aljabar", "geometri", "geometri", "geometri", "aritmatika", "kombinatorika", "bilangan", "aritmatika", "aritmatika", "aljabar", "aljabar", "geometri", "geometri", "geometri", "aljabar", "kombinatorika"],
         questions: [
           { packet: "Paket 1", q: "Dalam kompetisi 40 soal, jawaban benar mendapat +4, salah mendapat −2, dan tidak dijawab mendapat −1. Raka menjawab 36 soal dan mendapat skor 104. Berapa banyak jawaban Raka yang benar?", options: ["26 soal", "28 soal", "30 soal", "32 soal"], answer: 2, explain: "Empat soal kosong memberi skor −4, jadi skor dari 36 soal yang dijawab adalah 108. Jika b benar, maka 4b − 2(36 − b) = 108. Hasilnya b = 30." },
           { packet: "Paket 1", q: "Proyek jalan direncanakan selesai dalam 30 hari oleh 16 pekerja. Setelah bekerja 12 hari, proyek berhenti selama 6 hari. Agar tetap selesai sesuai jadwal, berapa pekerja tambahan yang dibutuhkan?", options: ["6 pekerja", "8 pekerja", "12 pekerja", "24 pekerja"], answer: 1, explain: "Sisa waktu kerja hanya 30 − 12 − 6 = 12 hari. Sisa pekerjaan setara 16 × 18 = 288 hari-orang, sehingga perlu 288 ÷ 12 = 24 pekerja. Tambahan yang dibutuhkan 24 − 16 = 8." },
@@ -282,6 +303,7 @@
       itmc: {
         kicker: "Kuis 02 · soal orisinal",
         title: "ITMC Gaya Olimpiade",
+        categories: ["bilangan", "bilangan", "geometri", "bilangan", "kombinatorika", "geometri", "aritmatika", "aritmatika", "bilangan", "kombinatorika"],
         questions: [
           { packet: "Bilangan", q: "Sebuah bilangan dua digit memiliki jumlah digit 11. Jika urutan digitnya dibalik, bilangan baru 27 lebih kecil daripada bilangan semula. Bilangan semula adalah ...", options: ["74", "83", "92", "65"], answer: 0, explain: "Misalkan digit puluhan a dan satuan b. a + b = 11 dan selisih kedua bilangan adalah 9(a − b) = 27, jadi a − b = 3. Maka a = 7 dan b = 4, sehingga bilangannya 74." },
           { packet: "Pola sisa", q: "Bilangan bulat positif terkecil yang jika dibagi 5 bersisa 2 dan jika dibagi 7 bersisa 3 adalah ...", options: ["12", "17", "22", "27"], answer: 1, explain: "Bilangan yang bersisa 2 saat dibagi 5 adalah 2, 7, 12, 17, ... Dari daftar itu, 17 bersisa 3 saat dibagi 7. Jadi jawabannya 17." },
@@ -298,6 +320,7 @@
       osnSmp: {
         kicker: "Kuis 03 · OSN SMP 2025",
         title: "OSN Matematika SMP",
+        categories: ["bilangan", "aljabar", "bilangan", "bilangan", "kombinatorika", "bilangan", "aljabar", "bilangan", "aljabar", "bilangan"],
         questions: [
           { packet: "OSN Kabupaten · Nomor 1", q: "Barisan 1, 2, 3, 4, 6, 7, 8, 9, 11, ... dibentuk dari bilangan bulat positif dengan menghilangkan semua kelipatan 5. Suku ke-2025 adalah ...", options: ["2430", "2530", "2531", "2532"], answer: 2, explain: "Setiap kelompok 5 bilangan menyumbang 4 suku. Sebanyak 506 kelompok pertama memuat 2024 suku hingga bilangan 2530. Maka suku berikutnya adalah 2531." },
           { packet: "OSN Kabupaten · Nomor 2", q: "Jika a = [(-1)<sup>4</sup>×4 + (-1)<sup>3</sup>×3 + (-1)<sup>2</sup>×2 + (-1)×1] ÷ 2<sup>3</sup>, nilai (a + √a)/(a − √a) adalah ...", options: ["−3", "−1/3", "1/3", "3"], answer: 0, explain: "Pembilang definisi a bernilai 4 − 3 + 2 − 1 = 2, sehingga a = 1/4 dan √a = 1/2. Maka (3/4)/(−1/4) = −3." },
@@ -314,6 +337,7 @@
       osnSd: {
         kicker: "Kuis 04 · OSN SD 2025",
         title: "OSN Matematika SD",
+        categories: ["aritmatika", "aritmatika", "geometri", "geometri", "aritmatika", "aritmatika", "kombinatorika", "kombinatorika", "aritmatika", "aritmatika"],
         questions: [
           { packet: "OSN Kabupaten · Nomor 1", q: "Urutkan tiga nilai terkecil hingga terbesar dari 75%, 0,745, 67/100, dan 2/3.", options: ["2/3; 67/100; 0,745; 75%", "67/100; 2/3; 0,745; 75%", "2/3; 67/100; 75%; 0,745", "67/100; 2/3; 75%; 0,745"], answer: 0, explain: "Dalam bentuk desimal: 2/3 ≈ 0,666..., 67/100 = 0,67, 0,745 = 0,745, dan 75% = 0,75. Urutannya seperti pilihan A." },
           { packet: "OSN Kabupaten · Nomor 2", q: "Rifky memiliki Rp50.000. Uang itu dipakai membeli kue seharga Rp10.000 per bungkus. Setiap bungkus berisi 3 kue. Paling banyak kue yang dapat dibeli Rifky adalah ...", options: ["3", "5", "12", "15"], answer: 3, explain: "Rp50.000 cukup untuk membeli 5 bungkus. Karena setiap bungkus berisi 3 kue, banyak kue = 5 × 3 = 15." },
@@ -329,10 +353,19 @@
       }
     };
 
+    const categoryLabels = {
+      aljabar: "Aljabar",
+      aritmatika: "Aritmatika",
+      kombinatorika: "Kombinatorika",
+      geometri: "Geometri",
+      bilangan: "Bilangan"
+    };
+    const categoryOrder = ["aljabar", "aritmatika", "kombinatorika", "geometri", "bilangan"];
     const homeView = document.getElementById("homeView");
     const quizView = document.getElementById("quizView");
     const resultView = document.getElementById("resultView");
     let activeQuizKey = null;
+    let candidateName = "";
     let currentIndex = 0;
     let selections = [];
 
@@ -401,9 +434,24 @@
       const total = quiz.questions.length;
       const answered = selections.filter(value => value !== null).length;
       const score = Math.round((correct / total) * 100);
-      document.getElementById("resultTitle").textContent = quiz.title;
-      document.getElementById("resultSummary").textContent = `${correct} benar dari ${total} soal · ${answered} soal dijawab`;
+      const categoryResults = categoryOrder.map(category => {
+        const indexes = quiz.categories.flatMap((value, index) => value === category ? [index] : []);
+        const right = indexes.reduce((sum, index) => sum + (selections[index] === quiz.questions[index].answer ? 1 : 0), 0);
+        return { category, correct: right, total: indexes.length };
+      });
+      const assessedCategories = categoryResults.filter(item => item.total > 0);
+      const lowestRate = Math.min(...assessedCategories.map(item => item.correct / item.total));
+      const weakestCategories = assessedCategories.filter(item => Math.abs(item.correct / item.total - lowestRate) < 0.000001);
+      const weakestText = weakestCategories.map(item => categoryLabels[item.category]).join(", ");
+      document.getElementById("resultTitle").textContent = `${candidateName}, hasil kuismu`;
+      document.getElementById("resultSummary").textContent = `${quiz.title} · ${correct} benar dari ${total} soal · ${answered} soal dijawab`;
+      document.getElementById("weaknessText").textContent = `${candidateName}, kamu lemah di kategori ${weakestText}.`;
       document.getElementById("scoreText").textContent = `${score}%`;
+      document.getElementById("categoryReport").innerHTML = categoryResults.map(item => {
+        const className = item.total ? "category-result" : "category-result not-assessed";
+        const detail = item.total ? `${item.correct}/${item.total} benar · ${Math.round(item.correct / item.total * 100)}%` : "Belum diuji";
+        return `<div class="${className}"><span>${categoryLabels[item.category]}</span><strong>${detail}</strong></div>`;
+      }).join("");
       document.getElementById("reviewList").innerHTML = quiz.questions.map((question, index) => {
         const chosen = selections[index];
         const isCorrect = chosen === question.answer;
@@ -421,7 +469,28 @@
       show("result");
     }
 
-    document.querySelectorAll("[data-start]").forEach(button => button.addEventListener("click", () => startQuiz(button.dataset.start)));
+    const candidateNameInput = document.getElementById("candidateName");
+    const candidateError = document.getElementById("candidateError");
+    function startSelectedQuiz(key) {
+      const enteredName = candidateNameInput.value.trim();
+      if (!enteredName) {
+        candidateError.hidden = false;
+        candidateNameInput.setAttribute("aria-invalid", "true");
+        candidateNameInput.focus();
+        return;
+      }
+      candidateName = enteredName;
+      candidateError.hidden = true;
+      candidateNameInput.setAttribute("aria-invalid", "false");
+      startQuiz(key);
+    }
+    candidateNameInput.addEventListener("input", () => {
+      if (candidateNameInput.value.trim()) {
+        candidateError.hidden = true;
+        candidateNameInput.setAttribute("aria-invalid", "false");
+      }
+    });
+    document.querySelectorAll("[data-start]").forEach(button => button.addEventListener("click", () => startSelectedQuiz(button.dataset.start)));
     document.getElementById("backHome").addEventListener("click", () => show("home"));
     document.getElementById("resultHomeButton").addEventListener("click", () => show("home"));
     document.getElementById("retryButton").addEventListener("click", () => startQuiz(activeQuizKey));
